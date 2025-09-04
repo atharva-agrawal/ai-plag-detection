@@ -1,0 +1,21 @@
+elasticsearch==8.12.0
+tqdm==4.66.4
+orjson==3.9.10
+
+# numeric stack
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.2
+
+# HF/NLP stack (locked to be compatible with sbert 2.2.2)
+sentence-transformers==2.2.2
+transformers==4.30.2
+huggingface_hub==0.14.1
+sentencepiece==0.1.99
+keybert==0.7.0
+bert-score==0.3.13
+
+# config + PII
+pyyaml==6.0.1
+presidio-analyzer==2.2.354
+spacy==3.7.4

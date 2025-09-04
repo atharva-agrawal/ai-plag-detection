@@ -1,0 +1,73 @@
+# Configure index names and thresholds
+text_field: "text"   # field in ES docs containing raw text
+
+cache:
+  hf_home: "/work/.cache/hf"
+  transformers: "/work/.cache/hf/transformers"
+  sentence_transformers: "/work/.cache/hf/sentence_transformers"
+  nltk: "/work/.cache/nltk"
+
+
+indexes:
+  wikipedia:
+    small: "wikipedia_en_s"
+    medium: "wikipedia_en_m"
+    large: "wikipedia_en_l"
+  common_crawl:
+    small: "rp_common_crawl_en_s"
+    medium: "rp_common_crawl_en_m"
+    large: "rp_common_crawl_en"
+  c4:
+    small: "rp_c4_en_s"
+    medium: "rp_c4_en_m"
+    large: "rp_c4_en"
+  stackexchange:
+    small: "rp_stackexchange_en_s"
+    medium: "rp_stackexchange_en_m"
+    large: "rp_stackexchange_en"
+  arxiv:
+    small: "rp_arxiv_en_s"
+    medium: "rp_arxiv_en_m"
+    large: "rp_arxiv_en"
+
+retrieval:
+  bm25_k: 25
+  knn_k: 12
+  rerank_k: 20
+  dense_model: "intfloat/e5-large-v2"
+  cross_encoder: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  es_timeout_s: 60
+
+reranker:
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  batch_size: 16
+  max_length: 512
+
+paraphrase:
+  max_resp_sents: 40
+  max_src_sents: 80
+  max_src_chars: 12000
+  sbert_gate: 0.60
+  enable_bertscore: false
+  enable_moverscore: false
+
+thresholds:
+  verbatim:
+    aligned_char_coverage: 0.18
+    max_span_chars: 150
+    min_kgram_span: 50
+    coverage_gate: 0.85  
+    span_gate: 300  
+  paraphrase:
+    sbert_max: 0.82
+    bertscore_f1: 0.83
+    moverscore: 0.58
+  idea:
+    keyphrase_semantic: 0.65
+    cluster_overlap: 0.55
+
+laddering:
+  sizes: ["small", "medium", "large"]
+  low_risk_floor: 1e9
+  exhaustive: true
+text_field: "text"
